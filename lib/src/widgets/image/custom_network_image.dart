@@ -302,6 +302,7 @@ class CustomNetworkImage extends ImageProvider<custom_network_image.CustomNetwor
     this.sendTimeout,
     this.receiveTimeout,
     this.withCaptchaCheck = false,
+    this.cacheWidth,
   }) : assert(!withCache || cacheFolder != null, 'cacheFolder must be set when withCache is true');
 
   @override
@@ -319,6 +320,8 @@ class CustomNetworkImage extends ImageProvider<custom_network_image.CustomNetwor
   final Duration? sendTimeout;
   final Duration? receiveTimeout;
   final bool withCaptchaCheck;
+  @override
+  final int? cacheWidth;
 
   @override
   Future<CustomNetworkImage> obtainKey(ImageConfiguration configuration) {
@@ -378,7 +381,7 @@ class CustomNetworkImage extends ImageProvider<custom_network_image.CustomNetwor
 
       final fixedBytes = await NetworkImageLoader.tryFixGifSpeed(key.url, bytes);
 
-      return await jxl.jxlAwareDecode(fixedBytes, decode);
+      return await jxl.jxlAwareDecode(fixedBytes, decode, cacheWidth: key.cacheWidth);
     } catch (e) {
       if (onError != null) {
         onError?.call(e);
