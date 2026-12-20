@@ -429,6 +429,7 @@ class ImageViewerState extends State<ImageViewer> {
               }
             },
             withCaptchaCheck: withCaptchaCheck,
+            cacheWidth: widthLimit,
           );
 
     // scale image only if it's not an animation, scaling is allowed, not on desktop and item is not marked as noScale
