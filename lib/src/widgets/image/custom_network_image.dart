@@ -16,6 +16,8 @@ import 'package:lolisnatcher/src/utils/dio_network.dart';
 import 'package:lolisnatcher/src/utils/tools.dart';
 import 'package:lolisnatcher/src/widgets/image/abstract_custom_network_image.dart' as custom_network_image;
 
+import 'package:koni_jxl_flutter/koni_jxl_flutter.dart' as jxl;
+
 /// Shared logic for downloading, caching, and atomic writing of images.
 class NetworkImageLoader {
   static const Duration _defaultReceiveTimeout = Duration(seconds: 30);
@@ -376,8 +378,7 @@ class CustomNetworkImage extends ImageProvider<custom_network_image.CustomNetwor
 
       final fixedBytes = await NetworkImageLoader.tryFixGifSpeed(key.url, bytes);
 
-      final ui.ImmutableBuffer buffer = await ui.ImmutableBuffer.fromUint8List(fixedBytes);
-      return await decode(buffer);
+      return await jxl.jxlAwareDecode(fixedBytes, decode);
     } catch (e) {
       if (onError != null) {
         onError?.call(e);
