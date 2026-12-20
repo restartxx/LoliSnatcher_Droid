@@ -9,6 +9,7 @@ abstract class CustomNetworkImage extends ImageProvider<CustomNetworkImage> {
     String url, {
     double scale,
     Map<String, String>? headers,
+    int? cacheWidth,
   }) = custom_network_image.CustomNetworkImage;
 
   String get url;
@@ -16,6 +17,8 @@ abstract class CustomNetworkImage extends ImageProvider<CustomNetworkImage> {
   double get scale;
 
   Map<String, String>? get headers;
+
+  int? get cacheWidth;
 
   @override
   ImageStreamCompleter loadImage(CustomNetworkImage key, ImageDecoderCallback decode);
