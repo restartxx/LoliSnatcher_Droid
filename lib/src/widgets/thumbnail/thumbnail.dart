@@ -201,6 +201,7 @@ class _ThumbnailState extends State<_ThumbnailImage> {
               }
             },
             withCaptchaCheck: withCaptchaCheck,
+            cacheWidth: 512,
           );
 
     // on desktop devicePixelRatio is not working?
