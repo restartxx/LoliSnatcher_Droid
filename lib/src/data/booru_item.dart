@@ -319,6 +319,7 @@ enum MediaType {
       case 'png':
       case 'webp':
       case 'avif':
+      case 'jxl':
         return MediaType.image;
 
       case 'mp4':
